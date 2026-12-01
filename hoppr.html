@@ -386,23 +386,9 @@
             applyTile();
         }
 
-        // Default placement on the TV screen, chosen from the creative's shape
+        // "Default Values" button: back to the top-left corner at real TV size
         function placeTileOnTv() {
-            const img = nativeAdContainer.querySelector("img");
-            if (!img || !img.naturalWidth || !img.naturalHeight) {
-                setTile(0, 0, 1);
-                return;
-            }
-            // offsetWidth/Height ignore the transform, so these are TV pixels
-            const w = img.offsetWidth;
-            const h = img.offsetHeight;
-            let x = 0;
-            let y = 0;
-            if (h >= TV_H && w < TV_W) {
-                x = TV_W - w;          // tall side tile (e.g. 320x1080) → right edge
-            }
-            // Wide banner (e.g. 1920x200) → top edge (y = 0). For a bottom banner use: y = TV_H - h;
-            setTile(x, y, 1);
+            setTile(0, 0, 1);
         }
 
         // Sliders → text fields → tile
@@ -672,7 +658,7 @@
 
             img.onload = () => {
                 if (ad !== currentAd) return;
-                placeTileOnTv();   // map onto the TV screen once the real size is known
+                applyTile();   // place the new tile using the current Vertical / Horizontal / Scale sliders
                 onImpression(ad);
             };
             img.onerror = () => {
