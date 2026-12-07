@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpringServe Multimedia Tiles Ad</title>
+    <script type="text/javascript" src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+
+    <style>
+        :root {
+            --accent-color: #00b000;
+            --bg-color: #f6f7f9;
+            --panel-bg: #ffffff;
+            --surface-2: #f0f2f5;
+            --text-color: #111827;
+            --muted-text: #6b7280;
+            --border-color: #d1d5db;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            --width: 640px;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-panel {
+            width: var(--width);
+            background: var(--panel-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow);
+        }
+
+        .input-panel h3 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 14px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 176, 0, 0.15);
+        }
+
+        button {
+            background: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            filter: brightness(0.95);
+            transform: translateY(-1px);
+        }
+
+        .ad-wrapper {
+            width: var(--width);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #video-container {
+            position: relative;
+            width: var(--width);
+            height: 360px;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        #video-element {
+            width: 100%;
+            height: 100%;
+        }
+
+        #ad-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #companion-image-container {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            overflow: hidden;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        #companion-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        #status-board {
+            width: var(--width);
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 11px;
+            height: 200px;
+            overflow-y: auto;
+            padding: 15px;
+            margin-top: 20px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow);
+            color: var(--text-color);
+        }
+
+        .log-line {
+            margin-bottom: 6px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 4px;
+        }
+
+        .success {
+            color: var(--accent-color);
+        }
+
+        .info {
+            color: #2563eb;
+        }
+
+        .warning {
+            color: #b45309;
+        }
+
+        .timestamp {
+            color: var(--muted-text);
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="input-panel">
+        <h3>SpringServe Multimedia Tiles Ad URL</h3>
+        <div class="input-group">
+            <input type="text" id="api-url-input" placeholder="Paste SpringServe Tiles URL here..."
+                value="https://tiles.springserve.com/nv/1039750?img_w=970&img_h=250&vid_w=1920&vid_h=1080&native_template=multimedia">
+            <button id="load-ad-btn">LOAD AD</button>
+        </div>
+    </div>
+
+    <div class="ad-wrapper">
+        <div id="video-container">
+            <video id="video-element" playsinline></video>
+            <div id="ad-container"></div>
+        </div>
+
+        <div id="companion-image-container">
+            <div id="image-placeholder" style="color:#6b7280; font-size: 12px;">Image will appear here</div>
+        </div>
+    </div>
+
+    <div id="status-board">
+        <div class="log-line info">> Dashboard initialized. Enter URL and click 'LOAD AD'.</div>
+    </div>
+
+    <script>
+        let adsLoader, adsManager, adDisplayContainer, videoElement;
+        let vastTag = "";
+        let clickBeacons = [];
+        let clickThroughUrl = "";
+
+        window.onload = () => {
+            videoElement = document.getElementById('video-element');
+            setupIMA();
+            document.getElementById('load-ad-btn').addEventListener('click', startAdWorkflow);
+            addLog("Page loaded. IMA setup starting.", "info");
+        };
+
+        function addLog(msg, type = 'info') {
+            const board = document.getElementById('status-board');
+            const time = new Date().toLocaleTimeString();
+            board.innerHTML += `<div class="log-line ${type}"><span class="timestamp">[${time}]</span>${msg}</div>`;
+            board.scrollTop = board.scrollHeight;
+        }
+
+        async function startAdWorkflow() {
+            const baseUrl = document.getElementById('api-url-input').value.trim();
+
+            if (!baseUrl) {
+                alert("Please enter a valid URL");
+                addLog("No URL entered.", "warning");
+                return;
+            }
+
+            document.getElementById('image-placeholder').innerHTML = "Fetching assets...";
+
+            const cb = Date.now();
+            const fullUrl = baseUrl.includes('?') ? `${baseUrl}&cb=${cb}` : `${baseUrl}?cb=${cb}`;
+
+            addLog(`Initiating fetch: ${fullUrl}`, 'info');
+
+            try {
+                const response = await fetch(fullUrl);
+                addLog(`HTTP response received: ${response.status} ${response.statusText}`, 'info');
+
+                const data = await response.json();
+                addLog("JSON payload parsed successfully.", "success");
+
+                const adm = JSON.parse(data.seatbid[0].bid[0].adm);
+                addLog("ADM payload parsed successfully.", "success");
+
+                const videoAsset = adm.native.assets.find(a => a.video);
+                const imageAsset = adm.native.assets.find(a => a.img);
+
+                if (!videoAsset || !imageAsset) {
+                    throw new Error("Missing video or image asset in adm.native.assets");
+                }
+
+                vastTag = videoAsset.video.vasttag;
+                const imgUrl = imageAsset.img.url;
+                clickThroughUrl = adm.native.link?.url || "";
+
+                addLog(`VAST tag found: ${vastTag ? "yes" : "no"}`, "success");
+                addLog(`Image URL found: ${imgUrl}`, "success");
+                addLog(`Click-through URL found: ${clickThroughUrl || "none"}`, clickThroughUrl ? "success" : "warning");
+
+                const allTrackers = adm.native.eventtrackers || [];
+                clickBeacons = allTrackers.filter(t => t.event === 3);
+                const impressionBeacons = allTrackers.filter(t => t.event !== 3);
+
+                addLog(`Total event trackers: ${allTrackers.length}`, "info");
+                addLog(`Click beacons: ${clickBeacons.length}`, "info");
+                addLog(`Impression beacons: ${impressionBeacons.length}`, "info");
+
+                const container = document.getElementById('image-placeholder');
+                container.innerHTML = `<img src="${imgUrl}" id="native-img" alt="Ad Image">`;
+
+                document.getElementById('native-img').onclick = handleImageClick;
+                addLog(`Native image rendered successfully.`, 'success');
+
+                impressionBeacons.forEach((t, index) => {
+                    fetch(t.url, { mode: 'no-cors' })
+                        .then(() => addLog(`Impression beacon ${index + 1} fired`, 'success'))
+                        .catch(() => addLog(`Impression beacon ${index + 1} failed`, 'warning'));
+                });
+
+                adDisplayContainer.initialize();
+                addLog("IMA AdDisplayContainer initialized.", "success");
+
+                requestAds(vastTag);
+
+            } catch (err) {
+                addLog(`Error: ${err.message}. Check CORS or URL format.`, 'warning');
+                console.error(err);
+            }
+        }
+
+        function handleImageClick() {
+            addLog("User clicked image. Firing click beacons...", "warning");
+
+            clickBeacons.forEach((t, index) => {
+                fetch(t.url, { mode: 'no-cors' })
+                    .then(() => addLog(`Click beacon ${index + 1} fired`, 'success'))
+                    .catch(() => addLog(`Click beacon ${index + 1} failed`, 'warning'));
+            });
+
+            if (clickThroughUrl) {
+                addLog(`Opening landing page: ${clickThroughUrl}`, "success");
+                window.open(clickThroughUrl, "_blank");
+            } else {
+                addLog("No click-through URL found in adm.native.link.url", "warning");
+            }
+        }
+
+        function setupIMA() {
+            adDisplayContainer = new google.ima.AdDisplayContainer(
+                document.getElementById('ad-container'),
+                videoElement
+            );
+
+            adsLoader = new google.ima.AdsLoader(adDisplayContainer);
+            addLog("IMA SDK objects created.", "success");
+
+            adsLoader.addEventListener(
+                google.ima.AdsManagerLoadedEvent.Type.ADS_MANAGER_LOADED,
+                (e) => {
+                    addLog("ADS_MANAGER_LOADED received.", "success");
+
+                    adsManager = e.getAdsManager(videoElement);
+
+                    [
+                        google.ima.AdEvent.Type.STARTED,
+                        google.ima.AdEvent.Type.FIRST_QUARTILE,
+                        google.ima.AdEvent.Type.MIDPOINT,
+                        google.ima.AdEvent.Type.THIRD_QUARTILE,
+                        google.ima.AdEvent.Type.COMPLETE
+                    ].forEach(eventType => {
+                        adsManager.addEventListener(eventType, () => {
+                            addLog(`VAST Milestone: ${eventType}`, 'success');
+                        });
+                    });
+
+                    try {
+                        adsManager.init(640, 360, google.ima.ViewMode.NORMAL);
+                        addLog("AdsManager initialized.", "success");
+
+                        adsManager.start();
+                        addLog("AdsManager started playback.", "success");
+                    } catch (adError) {
+                        addLog(`AdsManager error: ${adError.message}`, "warning");
+                        videoElement.play().catch(() => {
+                            addLog("Fallback video playback failed.", "warning");
+                        });
+                    }
+                }
+            );
+        }
+
+        function requestAds(vast) {
+            const adsRequest = new google.ima.AdsRequest();
+            adsRequest.adsResponse = vast;
+            addLog("Requesting ads from VAST response.", "info");
+            adsLoader.requestAds(adsRequest);
+        }
+    </script>
+</body>
+
+</html>
