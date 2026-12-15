@@ -187,7 +187,7 @@
         <div class="input-group mt-1">
             <label class="input-group-text bg-dark text-white fs-6 ms-2" for="ad-tag-input">Tiles URL:</label>
             <input class="form-control fs-6" id="ad-tag-input" type="url" name="input-tag"
-                value="https://staging.hoppr.au/ads/v2/hoppr/tile?opcode=tclsg&amp;adcode=epg_banner&amp;cb=1823916649051&amp;w=1506&amp;h=128">
+                value="https://staging.hoppr.au/ads/v2/hoppr/tile?opcode=tclsg&amp;adcode=epg_banner&amp;w=1506&amp;h=128&amp;native_template=clickable_image">
             <button class="btn btn-primary ms-1" id="get_tiles" type="button">Load</button>
             <button class="btn btn-info ms-1 me-2" id="clear_tiles" type="button">Unload</button>
         </div>
@@ -222,13 +222,15 @@
             <div id="content">
                 <div class="position-absolute top-0 start-0 w-100 h-100">
                     <!-- Source is set from the Video URL field on page load -->
-                    <video id="contentElement" width="1024" height="576" controls loop
-                        playsinline></video>
+                    <video id="contentElement" width="1024" height="576" controls loop playsinline></video>
                 </div>
 
                 <!-- Shown only when the browser blocked sound at launch -->
                 <button id="bgSoundBtn" type="button" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z" />
+                    </svg>
                     Click for sound
                 </button>
 
