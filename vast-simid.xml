@@ -4,7 +4,7 @@
         <InLine>
             <AdSystem>SpringServe</AdSystem>
             <AdTitle>Audi</AdTitle>
-            <AdServingId>simid-001</AdServingId>
+            <AdServingId>audi-simid</AdServingId>
             <Pricing currency="USD" model="cpm">
                 <![CDATA[0.01]]>
             </Pricing>
