@@ -6,8 +6,8 @@
 <style>
   /* Transparent page, so the video underneath stays visible */
   html, body { margin: 0; height: 100%; background: transparent; cursor: pointer; font-family: Arial, sans-serif; }
-  /* Button, just above the scrolling band */
-  #btn { position: absolute; left: 50%; bottom: 36%; transform: translateX(-50%); padding: 14px 28px; font-size: 18px; border: 0; border-radius: 6px; background: #fff; color: #111; cursor: pointer; }
+  /* Button, in the lower third, where the scrolling band will appear */
+  #btn { position: absolute; left: 50%; bottom: 20%; transform: translate(-50%, 50%); padding: 14px 28px; font-size: 18px; border: 0; border-radius: 6px; background: #fff; color: #111; cursor: pointer; }
   /* Scrolling band, inside the lower third of the screen */
   #ticker { position: absolute; left: 0; right: 0; bottom: 12%; height: 16%; overflow: hidden; background: rgba(0,0,0,.75); color: #fff; }
   #msg { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; font-size: clamp(18px, 4.5vw, 72px); font-weight: bold; animation: scroll-left 5s linear infinite; } /* 5s = time for one pass */
