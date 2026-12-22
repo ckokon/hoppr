@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SIMID test player</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; }
+  #player { position: relative; width: 640px; aspect-ratio: 16 / 9; background: #000; }
+  #player video, #player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<p><button id="start">Play ad</button> <span id="status"></span></p>
+<div id="player"><video id="video" src="https://assets.springserve.com/video_creatives/001/027/897/AMG_rect_1-7524656.mp4" playsinline preload="auto"></video></div>
+<p id="info"></p>
+
+<script>
+  // Minimal player for local testing only. It is not a full SIMID implementation.
+  // Same address as <ClickThrough> in the VAST file
+  const clickThroughUrl = 'https://www.mercedes-amg.com/en/home';
+  const video = document.getElementById('video');
+  const status = document.getElementById('status');
+  let iframe, sessionId, nextMessageId = 0;
+  const pending = new Map();
+
+  function send(type, args) {
+    const messageId = nextMessageId++;
+    iframe.contentWindow.postMessage(JSON.stringify({
+      sessionId, messageId, timestamp: Date.now(), type, args
+    }), '*');
+    return messageId;
+  }
+  const request = (type, args) => new Promise((ok) => pending.set(send(type, args), ok));
+
+  window.addEventListener('message', async (event) => {
+    if (!iframe || event.source !== iframe.contentWindow) return;
+    const message = JSON.parse(event.data);
+
+    if (message.type === 'createSession') {
+      sessionId = message.sessionId;
+      send('resolve', { messageId: message.messageId, value: {} });
+      const size = { x: 0, y: 0, width: video.clientWidth, height: video.clientHeight };
+      await request('SIMID:Player:init', {
+        environmentData: {
+          videoDimensions: size, creativeDimensions: size, fullscreen: false,
+          fullscreenAllowed: false, variableDurationAllowed: false,
+          navigationSupport: 'playerHandles', skippableState: 'notSkippable', version: '1.1',
+          muted: video.muted, volume: video.volume
+        },
+        creativeData: { adParameters: '', clickThruUri: clickThroughUrl }
+      });
+      await request('SIMID:Player:startCreative');
+      iframe.style.visibility = 'visible';
+    } else if (message.type === 'resolve') {
+      pending.get(message.args.messageId)?.();
+      pending.delete(message.args.messageId);
+    } else if (message.type === 'SIMID:Creative:requestPause') {
+      video.pause();
+      send('resolve', { messageId: message.messageId, value: {} });
+    } else if (message.type === 'SIMID:Creative:clickThru') {
+      send('resolve', { messageId: message.messageId, value: {} });
+      status.textContent = 'Ad clicked';
+      if (message.args.playerHandles) {
+        window.open(message.args.uri || clickThroughUrl, '_blank', 'noopener');
+      }
+    }
+  });
+
+  // Show the values that vast.xml needs
+  video.addEventListener('loadedmetadata', () => {
+    const t = new Date(Math.round(video.duration * 1000)).toISOString().slice(11, 23);
+    document.getElementById('info').textContent =
+      `For vast.xml: Duration ${t}, width="${video.videoWidth}" height="${video.videoHeight}"`;
+  });
+  video.addEventListener('error', () => { status.textContent = 'The video could not be loaded.'; });
+
+  document.getElementById('start').addEventListener('click', (event) => {
+    event.target.disabled = true;
+    video.play().catch((error) => { status.textContent = 'Video could not play: ' + error.message; });
+    iframe = document.createElement('iframe');
+    iframe.setAttribute('sandbox', 'allow-scripts');
+    iframe.style.visibility = 'hidden';
+    iframe.src = 'simid-ad.html';
+    document.getElementById('player').append(iframe);
+  });
+
+  video.addEventListener('ended', async () => {
+    await request('SIMID:Player:adStopped', { code: 2 });
+    iframe.remove();
+    status.textContent = 'Ad finished';
+  });
+</script>
+</body>
+</html>
