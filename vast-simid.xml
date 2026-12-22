@@ -5,6 +5,9 @@
             <AdSystem>SpringServe</AdSystem>
             <AdTitle>Mercedes_AMG</AdTitle>
             <AdServingId>simid-001</AdServingId>
+            <Pricing currency="USD" model="cpm">
+                <![CDATA[0.01]]>
+            </Pricing>
             <Creatives>
                 <Creative id="1027893">
                     <UniversalAdId idRegistry="springserve.com">1027893-1</UniversalAdId>
@@ -41,9 +44,6 @@
                     </Linear>
                 </Creative>
             </Creatives>
-            <Pricing currency="USD" model="CPM">
-                <![CDATA[0.01]]>
-            </Pricing>
         </InLine>
     </Ad>
 </VAST>
