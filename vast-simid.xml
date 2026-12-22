@@ -3,8 +3,8 @@
 	<Ad id="mercedes">
 		<InLine>
 			<AdSystem>SpringServe</AdSystem>
-			<AdTitle>AMG_rect_1-7524651</AdTitle>
-			<AdServingId>simid-test-001</AdServingId>
+			<AdTitle>Mercedes_AMG</AdTitle>
+			<AdServingId>simid-001</AdServingId>
 			<Creatives>
 				<Creative id="1027897">
 					<UniversalAdId idRegistry="springserve.com">1027897-1</UniversalAdId>
