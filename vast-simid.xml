@@ -10,6 +10,11 @@
 					<UniversalAdId idRegistry="springserve.com">1027897-1</UniversalAdId>
 					<Linear>
 						<Duration>00:00:07</Duration>
+						<VideoClicks>
+							<ClickThrough>
+								<![CDATA[https://www.mercedes-amg.com/en/home]]>
+							</ClickThrough>
+						</VideoClicks>
 						<MediaFiles>
 							<MediaFile bitrate="1200" delivery="progressive" height="480" type="video/mp4" width="854">
 								<![CDATA[https://assets.springserve.com/video_creatives/001/027/897/AMG_rect_1-7524651.mp4]]>
