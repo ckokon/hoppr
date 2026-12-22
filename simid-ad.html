@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mercedes SIMID creative</title>
+<title>Audi SIMID creative</title>
 <style>
   /* Transparent page, so the video underneath stays visible */
   html, body { margin: 0; height: 100%; background: transparent; cursor: pointer; font-family: Arial, sans-serif; }
@@ -10,7 +10,8 @@
   #btn { position: absolute; left: 50%; bottom: 20%; transform: translate(-50%, 50%); padding: 14px 28px; font-size: 18px; border: 0; border-radius: 6px; background: #fff; color: #111; cursor: pointer; }
   /* Scrolling band, inside the lower third of the screen */
   #ticker { position: absolute; left: 0; right: 0; bottom: 12%; height: 16%; overflow: hidden; background: rgba(0,0,0,.75); color: #fff; }
-  #msg { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; font-size: clamp(18px, 4.5vw, 72px); font-weight: bold; animation: scroll-left 5s linear infinite; } /* 5s = time for one pass */
+  #msg { position: absolute; left: 0; top: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; font-size: clamp(18px, 4.5vw, 72px); font-weight: bold; animation: scroll-left 20s linear infinite; } /* 20s = time for one pass */
+  #msg span + span::before { content: '\2022'; margin: 0 1em; } /* dot between sentences */
   #ad.paused #msg { animation-play-state: paused; }
   @keyframes scroll-left {
     from { transform: translateX(100vw); }  /* starts off the right edge */
@@ -22,7 +23,12 @@
 <body>
 <div id="ad" hidden>
   <button id="btn">Message</button>
-  <div id="ticker" hidden><div id="msg">The All-New Mercedes AMG Electric Car with electrifying performance</div></div>
+  <div id="ticker" hidden><div id="msg">
+    <span>Level up your swing game at our quattro Golf Lounge.</span>
+    <span>Experience events, art and more the Audi way.</span>
+    <span>Thrill your taste buds at the Audi x Burnt Ends Bakery.</span>
+    <span>Get into top gear at the Audi Performance Suite.</span>
+  </div></div>
 </div>
 
 <script>
@@ -31,7 +37,7 @@
   let nextMessageId = 0;
 
   // ---- Landing page ----
-  let landingPage = 'https://www.mercedes-amg.com/en/home'; // used if the player sends no ClickThrough
+  let landingPage = ''; // filled in from <ClickThrough> in the VAST file
   let navigationSupport = '';
   let started = false;
 
@@ -94,7 +100,7 @@
 
   // A click anywhere except the button opens the landing page
   document.addEventListener('click', (event) => {
-    if (!started || navigationSupport === 'notSupported' || event.target.closest('#btn')) return;
+    if (!started || !landingPage || navigationSupport === 'notSupported' || event.target.closest('#btn')) return;
 
     // On the web the ad usually opens the page itself. Otherwise the player does it.
     let opened = null;
