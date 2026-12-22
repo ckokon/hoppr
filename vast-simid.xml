@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <VAST version="4.2">
-    <Ad id="mercedes">
+    <Ad id="audi-1027893">
         <InLine>
             <AdSystem>SpringServe</AdSystem>
-            <AdTitle>Mercedes_AMG</AdTitle>
+            <AdTitle>Audi</AdTitle>
             <AdServingId>simid-001</AdServingId>
             <Pricing currency="USD" model="cpm">
                 <![CDATA[0.01]]>
