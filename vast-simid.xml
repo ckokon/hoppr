@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <VAST version="4.2">
-    <Ad id="audi-1027893">
+    <Ad id="1027893-AdId">
         <InLine>
             <AdSystem>SpringServe</AdSystem>
             <AdTitle>Audi</AdTitle>
-            <AdServingId>audi-simid</AdServingId>
+            <AdServingId>1027893-AdServingId</AdServingId>
             <Pricing currency="USD" model="cpm">
                 <![CDATA[0.01]]>
             </Pricing>
