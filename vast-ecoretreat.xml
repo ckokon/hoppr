@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST xmlns="http://www.iab.com/VAST" version="4.2">
+    <Ad id="eco-retreat-odisha" adType="video">
+        <InLine>
+            <AdSystem version="1.0">Direct</AdSystem>
+            <Impression id="imp">
+                <![CDATA[pixel.gif]]>
+            </Impression>
+            <AdServingId>eco-retreat-odisha-30s-simid</AdServingId>
+            <AdTitle>Eco Retreat Odisha 30s SIMID</AdTitle>
+            <Creatives>
+                <Creative id="eco-retreat-30s" sequence="1">
+                    <Linear>
+                        <AdParameters>
+                            <![CDATA[{"buttons":[{"id":"book_now","label":"Book Now","url":"https://www.bookodisha.com/tourism/eco-retreat-list","trackers":[]},{"id":"contact_us","label":"Contact Us","url":"https://www.odishaecoretreats.com/contact-us/","trackers":[]}]}]]>
+                        </AdParameters>
+                        <Duration>00:00:30</Duration>
+                        <MediaFiles>
+                            <MediaFile bitrate="5000" delivery="progressive" height="1080" type="video/mp4" width="1920">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890147.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="5000" delivery="progressive" height="720" type="video/mp4" width="1280">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890146.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="10000" delivery="progressive" height="1080" type="video/mp4" width="1920">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890145.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="640" delivery="progressive" height="360" type="video/mp4" width="640">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890144.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="900" delivery="progressive" height="360" type="video/mp4" width="640">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890143.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="1200" delivery="progressive" height="480" type="video/mp4" width="854">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890142.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="2000" delivery="progressive" height="720" type="video/mp4" width="1280">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha-8890141.mp4 ]]>
+                            </MediaFile>
+                            <MediaFile bitrate="6520" delivery="progressive" height="1080" type="video/mp4" width="1920">
+                                <![CDATA[ https://assets.springserve.com/video_creatives/001/362/743/EcoRetreatOdisha.mp4 ]]>
+                            </MediaFile>
+                            <InteractiveCreativeFile type="text/html" apiFramework="SIMID" variableDuration="false">
+                                <![CDATA[https://ckokon.github.io/hoppr/simid-ecoretreat.html]]>
+                            </InteractiveCreativeFile>
+                        </MediaFiles>
+                        <VideoClicks>
+                            <ClickThrough id="book_now">
+                                <![CDATA[https://www.bookodisha.com/tourism/eco-retreat-list]]>
+                            </ClickThrough>
+                        </VideoClicks>
+                    </Linear>
+                    <UniversalAdId idRegistry="unknown">unknown</UniversalAdId>
+                </Creative>
+            </Creatives>
+        </InLine>
+    </Ad>
+</VAST>
