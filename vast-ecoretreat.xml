@@ -6,7 +6,7 @@
             <AdServingId>eco-retreat-odisha-30s-simid</AdServingId>
             <AdTitle>Eco Retreat Odisha 30s SIMID</AdTitle>
             <Creatives>
-                <Creative id="eco-retreat-30s" sequence="1">
+                <Creative id="eco-retreat-odisha-30s" sequence="1">
                     <Linear>
                         <AdParameters>
                             <![CDATA[{"buttons":[{"id":"book_now","label":"Book Now","url":"https://www.bookodisha.com/tourism/eco-retreat-list","trackers":[]},{"id":"contact_us","label":"Contact Us","url":"https://www.odishaecoretreats.com/contact-us/","trackers":[]}]}]]>
