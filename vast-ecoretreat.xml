@@ -3,9 +3,6 @@
     <Ad id="eco-retreat-odisha" adType="video">
         <InLine>
             <AdSystem version="1.0">Direct</AdSystem>
-            <Impression id="imp">
-                <![CDATA[pixel.gif]]>
-            </Impression>
             <AdServingId>eco-retreat-odisha-30s-simid</AdServingId>
             <AdTitle>Eco Retreat Odisha 30s SIMID</AdTitle>
             <Creatives>
